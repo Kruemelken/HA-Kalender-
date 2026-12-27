@@ -203,13 +203,20 @@ class PaddyCalendarCard extends HTMLElement {
     let nextLabel = "Nichts geplant";
     if (next) {
       const nextDate = this._eventDate(next, "start");
-      nextLabel =
+      const dateLabel =
         nextDate === todayKey
           ? "Heute"
           : new Date(`${nextDate}T12:00:00`).toLocaleDateString("de-DE", {
               day: "numeric",
               month: "short",
             });
+      const timeLabel = String(next.start).includes("T")
+        ? new Date(next.start).toLocaleTimeString("de-DE", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })
+        : "";
+      nextLabel = timeLabel ? `${dateLabel}, ${timeLabel}` : dateLabel;
     }
     return `<div class="stats">
       <div class="stat"><span class="stat-icon pink">✦</span><span><strong>${todayCount}</strong><small>Heute</small></span></div>
