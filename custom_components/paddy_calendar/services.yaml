@@ -1,0 +1,91 @@
+create_event:
+  name: Create event
+  description: Create a timed or all-day event in Paddy Calendar.
+  fields:
+    summary:
+      name: Title
+      description: Event title.
+      required: true
+      example: Doctor appointment
+      selector:
+        text:
+    start_date_time:
+      name: Start date and time
+      description: ISO date-time for a timed event.
+      example: "2026-10-21T14:00:00+02:00"
+      selector:
+        text:
+    end_date_time:
+      name: End date and time
+      description: ISO date-time for a timed event.
+      example: "2026-10-21T15:00:00+02:00"
+      selector:
+        text:
+    start_date:
+      name: Start date
+      description: Start date for an all-day event.
+      example: "2026-10-21"
+      selector:
+        date:
+    end_date:
+      name: End date
+      description: Exclusive end date for an all-day event.
+      example: "2026-10-22"
+      selector:
+        date:
+    description:
+      name: Description
+      selector:
+        text:
+          multiline: true
+    location:
+      name: Location
+      selector:
+        text:
+update_event:
+  name: Update event
+  description: Update a Paddy Calendar event by its unique ID.
+  fields:
+    uid:
+      name: Event ID
+      required: true
+      selector:
+        text:
+    summary:
+      name: Title
+      selector:
+        text:
+    start_date_time:
+      name: Start date and time
+      selector:
+        text:
+    end_date_time:
+      name: End date and time
+      selector:
+        text:
+    start_date:
+      name: Start date
+      selector:
+        date:
+    end_date:
+      name: End date
+      selector:
+        date:
+    description:
+      name: Description
+      selector:
+        text:
+          multiline: true
+    location:
+      name: Location
+      selector:
+        text:
+delete_event:
+  name: Delete event
+  description: Delete an event from Paddy Calendar by its unique ID.
+  fields:
+    uid:
+      name: Event ID
+      required: true
+      selector:
+        text:
